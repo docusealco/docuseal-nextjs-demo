@@ -1,0 +1,8 @@
+/.next/
+/generated/
+/prisma/migrations/
+/assets/
+/public/
+package-lock.json
+next-env.d.ts
+*.md

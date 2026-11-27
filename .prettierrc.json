@@ -1,0 +1,7 @@
+{
+  "useTabs": true,
+  "singleQuote": true,
+  "semi": false,
+  "printWidth": 120,
+  "overrides": [{ "files": ["*.json", "*.yml"], "options": { "useTabs": false } }]
+}
