@@ -45,34 +45,9 @@ npx prisma db seed       # creates the demo accounts
 npm run dev              # http://localhost:3000
 ```
 
-The seed creates three demo accounts, listed on the sign-in page, all with the password `password`:
-`northside@example.com`, `lakeshore@example.com` and `summit@example.com`. Without the seed the first visit opens
-the sign-up page.
-
 The app needs the [webhook](#webhook) to work correctly: without it documents never change their status. On your machine that means running a tunnel.
 
-Uploads are limited to 50 MB (`serverActions.bodySizeLimit` in `next.config.ts`).
-
-Other scripts: `npm run build` and `npm start` for a production build, `npm run lint`, `npm run typecheck` and
-`npm run format`. To use another port, run `PORT=3001 npm run dev`.
-
-### Docker
-
-```sh
-cp .env.example .env    # fill in the database URL, the session secret and the DocuSeal settings
-docker build -t esignature-nextjs-demo .
-docker build --target migrate -t esignature-nextjs-demo-migrate .
-docker run --env-file .env esignature-nextjs-demo-migrate                        # applies the migrations
-docker run --env-file .env esignature-nextjs-demo-migrate npx prisma db seed     # creates the demo accounts
-docker run --env-file .env -p 3000:3000 esignature-nextjs-demo                   # http://localhost:3000
-```
-
-The app image is the Next.js standalone output and holds only the server. The `migrate` target holds the Prisma
-CLI from the lockfile and is run once per release, before the app starts. `DATABASE_URL` must be reachable from
-inside the containers.
-
-A production build marks its cookies `Secure`. Chrome and Firefox still accept them on `http://localhost`; Safari
-does not, so signing in there needs HTTPS in front of the app.
+Seeding creates three demo accounts (password `password`).
 
 ## Configuration
 
@@ -92,8 +67,7 @@ does not, so signing in there needs HTTPS in front of the app.
 | EU | `docuseal.eu` | https://console.docuseal.eu/api |
 | On-Premises | `docuseal.yourdomain.com` | `https://docuseal.yourdomain.com/settings/api` |
 
-The API URL and the embed script and form URLs are derived from `DOCUSEAL_HOST` (`lib/docuseal.ts`). All
-variables are read and validated in `lib/env.ts`.
+The API URL and the embed script and form URLs are derived from `DOCUSEAL_HOST` (`lib/docuseal.ts`).
 
 ### Webhook
 
